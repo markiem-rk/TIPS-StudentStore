@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Store Inventory Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Student Store Inventory System</h1>
+            <p class="dashboard-subtitle">Simple inventory example with Yen currency - Single item demonstration</p>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="total-products">1</div>
+                <div class="metric-label">Total Products</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="total-value">¥6,000</div>
+                <div class="metric-label">Total Inventory Value</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="low-stock-items">0</div>
+                <div class="metric-label">Low Stock Alerts</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="avg-profit-margin">40.0%</div>
+                <div class="metric-label">Avg Profit Margin</div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div id="category-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+                <div id="stock-status-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+                <div id="profit-margin-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+                <div id="sales-chart" class="chart"></div>
+            </div>
+        </div>
+
+        <!-- Low Stock Alerts -->
+        <div class="alerts-section">
+            <h2 class="alerts-title">⚠️ Low Stock Alerts</h2>
+            <table class="alerts-table">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Current Stock</th>
+                        <th>Min Stock</th>
+                    </tr>
+                </thead>
+                <tbody id="low-stock-table-body">
+                    <!-- Dynamic content will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Reports -->
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3 class="summary-title">Category Summary</h3>
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Items</th>
+                            <th>Total Value</th>
+                            <th>Total Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="category-summary-body">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-card">
+                <h3 class="summary-title">Quick Actions</h3>
+                <div style="padding: 20px; text-align: center;">
+                    <button onclick="simulateBarcodeScanner()" style="
+                        background: #5c5a5e; 
+                        color: white; 
+                        border: none; 
+                        padding: 12px 24px; 
+                        border-radius: 8px; 
+                        font-family: 'Open Sans', sans-serif; 
+                        font-weight: 600; 
+                        cursor: pointer; 
+                        margin: 10px;
+                        transition: background 0.2s ease;
+                    " onmouseover="this.style.background='#253512'" onmouseout="this.style.background='#5c5a5e'">
+                        📱 Simulate Barcode Scan
+                    </button>
+                    <div style="margin-top: 20px; color: #7C705B; font-size: 0.9rem;">
+                        <p><strong>Features Available:</strong></p>
+                        <ul style="text-align: left; margin-top: 10px;">
+                            <li>✅ Profit margin calculations</li>
+                            <li>✅ Low stock monitoring</li>
+                            <li>✅ Barcode support</li>
+                            <li>✅ Real-time analytics</li>
+                            <li>✅ Category tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Student Store Inventory Management System | Last Updated: <span id="last-updated"></span></p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/data.js"></script>
+    <script src="assets/dashboard.js"></script>
+    <script>
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDashboard();
+            
+            // Update last updated time
+            document.getElementById('last-updated').textContent = new Date().toLocaleString();
+            
+            // Auto-refresh every 5 minutes (for demo purposes)
+            setInterval(function() {
+                initializeDashboard();
+                document.getElementById('last-updated').textContent = new Date().toLocaleString();
+            }, 300000);
+        });
+
+        // Handle window resize for responsive charts
+        window.addEventListener('resize', function() {
+            // Charts will auto-resize through their individual event listeners
+            setTimeout(function() {
+                initializeDashboard();
+            }, 100);
+        });
+    </script>
+</body>
+</html>
